@@ -1,0 +1,361 @@
+{
+  "folders": {
+    "exclusions": {
+      "system": {
+        "pattern": "node_modules|.git|.idea|.DS_Store|Thumbs.db|.vscode|objects|target|.venv|.ruff_cache|.gradle",
+        "type": "regex"
+      }
+    },
+    "styles": {
+      "default": {
+        "pattern": "*",
+        "type": "glob",
+        "text": {
+          "bold": true,
+          "foreground": "#4facfe",
+          "to": "#00f2fe",
+          "count": "auto"
+        }
+      },
+      "hidden": {
+        "pattern": ".*",
+        "type": "regex",
+        "text": {
+          "italic": true,
+          "foreground": "#666666"
+        }
+      }
+    }
+  },
+
+  "files": {
+    "exclusions": {
+      "binary": {
+        "pattern": "\\.(exe|dll|bin|dat|class|o|so|dylib)$",
+        "type": "regex"
+      },
+      "temp": {
+        "pattern": "\\.(tmp|swp|bak)$",
+        "type": "regex"
+      }
+    },
+    "styles": {
+      "default": {
+        "pattern": "*",
+        "type": "glob",
+        "text": {
+          "foreground": "#e0e0e0"
+        }
+      },
+
+      "json": {
+        "pattern": "*.json",
+        "type": "glob",
+        "text": {
+          "foreground": "#ffd166",
+          "to": "#f4a261",
+          "count": "auto"
+        },
+        "extension": {
+          "bold": true,
+          "foreground": "#f8961e",
+          "to": "#f3722c",
+          "count": "auto"
+        }
+      },
+
+      "yaml": {
+        "pattern": "*.yml",
+        "type": "glob",
+        "text": {
+          "foreground": "#56ccf2",
+          "to": "#2f80ed",
+          "count": "auto"
+        }
+      },
+      "markdown": {
+        "pattern": "*.md",
+        "type": "glob",
+        "text": {
+          "bold": true,
+          "foreground": "#00c6ff",
+          "to": "#0072ff",
+          "count": "auto"
+        }
+      },
+
+      "go": {
+        "pattern": "*.go",
+        "type": "glob",
+        "text": {
+          "foreground": "#00b4d8",
+          "to": "#48cae4",
+          "count": "auto"
+        }
+      },
+      "python": {
+        "pattern": "*.py",
+        "type": "glob",
+        "text": {
+          "foreground": "#fcb045",
+          "to": "#fd1d1d",
+          "count": "auto"
+        }
+      },
+      "shell": {
+        "pattern": "*.sh",
+        "type": "glob",
+        "text": {
+          "foreground": "#00c853",
+          "to": "#b2ff59",
+          "count": "auto"
+        }
+      },
+      "config": {
+        "pattern": "*.toml",
+        "type": "glob",
+        "text": {
+          "foreground": "#9b5de5",
+          "to": "#f15bb5",
+          "count": "auto"
+        }
+      },
+      "lock": {
+        "pattern": "*lock*",
+        "type": "glob",
+        "text": {
+          "italic": true,
+          "foreground": "#ff4e00",
+          "to": "#ec9f05",
+          "count": "auto"
+        }
+      },
+      "rust": {
+        "pattern": "*.rs",
+        "type": "glob",
+        "text": {
+          "foreground": "#dea584",
+          "to": "#a64b00",
+          "count": "auto"
+        }
+      },
+
+      "html": {
+        "pattern": "*.html",
+        "type": "glob",
+        "text": {
+          "foreground": "#ff512f",
+          "to": "#dd2476",
+          "count": "auto"
+        }
+      },
+      "css": {
+        "pattern": "*.css",
+        "type": "glob",
+        "text": {
+          "foreground": "#2193b0",
+          "to": "#6dd5ed",
+          "count": "auto"
+        }
+      },
+      "typescript": {
+        "pattern": "*.ts",
+        "type": "glob",
+        "text": {
+          "foreground": "#007acc",
+          "to": "#66ccff",
+          "count": "auto"
+        }
+      },
+      "javascript": {
+        "pattern": "*.js",
+        "type": "glob",
+        "text": {
+          "foreground": "#f7df1e",
+          "to": "#ffa000",
+          "count": "auto"
+        }
+      },
+
+      "java": {
+        "pattern": "*.java",
+        "type": "glob",
+        "text": {
+          "foreground": "#f46b45",
+          "to": "#eea849",
+          "count": "auto"
+        }
+      },
+      "cpp": {
+        "pattern": "*.cpp",
+        "type": "glob",
+        "text": {
+          "foreground": "#0072ff",
+          "to": "#00c6ff",
+          "count": "auto"
+        }
+      },
+      "c": {
+        "pattern": "*.c",
+        "type": "glob",
+        "text": {
+          "foreground": "#1565c0",
+          "to": "#64b5f6",
+          "count": "auto"
+        }
+      },
+      "header": {
+        "pattern": "*.h",
+        "type": "glob",
+        "text": {
+          "foreground": "#90a4ae",
+          "to": "#cfd8dc",
+          "count": "auto"
+        }
+      },
+
+      "csv": {
+        "pattern": "*.csv",
+        "type": "glob",
+        "text": {
+          "foreground": "#00c9ff",
+          "to": "#92fe9d",
+          "count": "auto"
+        }
+      },
+      "excel": {
+        "pattern": "*.xls*",
+        "type": "glob",
+        "text": {
+          "foreground": "#00c853",
+          "to": "#aeea00",
+          "count": "auto"
+        }
+      },
+      "powerpoint": {
+        "pattern": "*.pptx",
+        "type": "glob",
+        "text": {
+          "foreground": "#ff512f",
+          "to": "#f09819",
+          "count": "auto"
+        }
+      },
+      "pdf": {
+        "pattern": "*.pdf",
+        "type": "glob",
+        "text": {
+          "foreground": "#ff1744",
+          "to": "#ff5252",
+          "count": "auto"
+        }
+      },
+
+      "png": {
+        "pattern": "*.png",
+        "type": "glob",
+        "text": {
+          "foreground": "#00b09b",
+          "to": "#96c93d",
+          "count": "auto"
+        }
+      },
+      "jpg": {
+        "pattern": "*.jp*g",
+        "type": "regex",
+        "text": {
+          "foreground": "#ff758c",
+          "to": "#ff7eb3",
+          "count": "auto"
+        }
+      },
+      "gif": {
+        "pattern": "*.gif",
+        "type": "glob",
+        "text": {
+          "foreground": "#f7971e",
+          "to": "#ffd200",
+          "count": "auto"
+        }
+      },
+      "svg": {
+        "pattern": "*.svg",
+        "type": "glob",
+        "text": {
+          "foreground": "#fc00ff",
+          "to": "#00dbde",
+          "count": "auto"
+        }
+      },
+      "ico": {
+        "pattern": "*.ico",
+        "type": "glob",
+        "text": {
+          "foreground": "#90a4ae",
+          "to": "#cfd8dc",
+          "count": "auto"
+        }
+      },
+      "tsx": {
+        "pattern": "*.tsx",
+        "type": "glob",
+        "text": {
+          "foreground": "#6EE7B7",
+          "to": "#3B82F6",
+          "count": "auto"
+        }
+      },
+      "mp3": {
+        "pattern": "*.mp3",
+        "type": "glob",
+        "text": {
+          "foreground": "#8e2de2",
+          "to": "#4a00e0",
+          "count": "auto"
+        }
+      },
+      "mp4": {
+        "pattern": "*.mp4",
+        "type": "glob",
+        "text": {
+          "foreground": "#a100ff",
+          "to": "#11998e",
+          "count": "auto"
+        }
+      },
+      "archive": {
+        "pattern": "\\.(zip|tar|gz|7z)$",
+        "type": "regex",
+        "text": {
+          "foreground": "#f7971e",
+          "to": "#ffd200",
+          "count": "auto"
+        }
+      },
+
+      "env": {
+        "pattern": ".env",
+        "type": "glob",
+        "text": {
+          "italic": true,
+          "foreground": "#4caf50"
+        }
+      },
+      "gitignore": {
+        "pattern": ".gitignore",
+        "type": "glob",
+        "text": {
+          "italic": true,
+          "foreground": "#9e9e9e"
+        }
+      }
+    }
+  },
+
+  "branches": {
+    "splitNode": "#5c5c5c",
+    "connectorHorizontal": "#666666",
+    "connectorVertical": "#666666",
+    "endNode": "#777777"
+  }
+}

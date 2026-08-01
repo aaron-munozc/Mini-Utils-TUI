@@ -1,0 +1,40 @@
+{
+  "styles": {
+    "sectionStyle": {
+      "bold": true,
+      "foreground": "#00ff00",
+      "to": "#004d00"
+    },
+    "flagStyle": {
+      "bold": true,
+      "foreground": "45"
+    },
+    "angleStyle": {
+      "foreground": "212"
+    },
+    "bracketStyle": {
+      "italic": true,
+      "foreground": "39"
+    },
+    "subcommandStyle": {
+      "bold": true,
+      "foreground": "208"
+    },
+    "descStyle": {
+      "foreground": "#ffffff"
+    },
+    "defaultTextStyle": {
+      "foreground": "247"
+    },
+    "quotedStyle": {
+      "foreground": "213"
+    },
+    "labelStyle": {
+      "bold": true,
+      "foreground": "34"
+    },
+    "labelValueStyle": {
+      "foreground": "117"
+    }
+  }
+}
