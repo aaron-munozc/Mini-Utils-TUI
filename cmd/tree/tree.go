@@ -16,9 +16,10 @@ import (
 )
 
 var (
-	maxLevel        int
-	ignoreGitIgnore bool
-	copyToClipboard bool
+	maxLevel          int
+	maxFilesPerFolder int
+	ignoreGitIgnore   bool
+	copyToClipboard   bool
 )
 
 var Cmd = &cobra.Command{
@@ -175,8 +176,17 @@ func printTree(m *Manager, rootDir, path, prefix string, level int, matcher giti
 		visible = append(visible, entry)
 	}
 
+	var hiddenCount int
+	totalNodes := len(visible)
+
+	if maxFilesPerFolder != -1 && len(visible) > maxFilesPerFolder {
+		hiddenCount = len(visible) - maxFilesPerFolder
+		totalNodes = maxFilesPerFolder + 1 // +1 for the "..." indicator node
+		visible = visible[:maxFilesPerFolder]
+	}
+
 	for i, entry := range visible {
-		connector, newPrefix := connectorParts(m, i, len(visible), prefix)
+		connector, newPrefix := connectorParts(m, i, totalNodes, prefix)
 
 		name, err := Render(m, entry)
 		if err != nil {
@@ -186,7 +196,6 @@ func printTree(m *Manager, rootDir, path, prefix string, level int, matcher giti
 		fmt.Fprintln(out, prefix+connector+name)
 
 		if entry.IsDir() {
-			// Do not print beyond the maximum level if present
 			if maxLevel != -1 && level >= maxLevel {
 				continue
 			}
@@ -197,6 +206,12 @@ func printTree(m *Manager, rootDir, path, prefix string, level int, matcher giti
 			}
 		}
 	}
+
+	if hiddenCount > 0 {
+		connector, _ := connectorParts(m, totalNodes-1, totalNodes, prefix)
+		fmt.Fprintf(out, "%s%s[... %d items omitted]\n", prefix, connector, hiddenCount)
+	}
+
 	return nil
 }
 
@@ -234,8 +249,11 @@ func Render(m *Manager, file os.DirEntry) (string, error) {
 func init() {
 	Cmd.AddCommand(ConfigCmd)
 
-	// -1 means that theres no limit
-	Cmd.Flags().IntVarP(&maxLevel, "levels", "l", -1, "How many levels recursively to print")
-	Cmd.Flags().BoolVarP(&ignoreGitIgnore, "ignore-git-ignore", "i", false, "Ignore git ignore files")
-	Cmd.Flags().BoolVarP(&copyToClipboard, "copy-to-clipboard", "c", false, "Copy the ouput to the clipboard automatically")
+	Cmd.Flags().IntVarP(&maxLevel, "max-depth", "L", -1, "Maximum display depth of the directory tree (-1 for no limit)")
+
+	Cmd.Flags().BoolVarP(&ignoreGitIgnore, "no-ignore", "I", false, "Do not respect .gitignore rules")
+
+	Cmd.Flags().BoolVarP(&copyToClipboard, "clipboard", "c", false, "Copy the output to the system clipboard")
+
+	Cmd.Flags().IntVarP(&maxFilesPerFolder, "max-entries", "m", -1, "Skip directories containing more than this number of entries (-1 for no limit)")
 }
