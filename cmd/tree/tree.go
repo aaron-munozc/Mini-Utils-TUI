@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"github.com/Thompson6626/mini-utils/styles"
@@ -20,6 +21,7 @@ var (
 	maxFilesPerFolder int
 	ignoreGitIgnore   bool
 	copyToClipboard   bool
+	sortMode          = ModeName
 )
 
 var Cmd = &cobra.Command{
@@ -176,6 +178,47 @@ func printTree(m *Manager, rootDir, path, prefix string, level int, matcher giti
 		visible = append(visible, entry)
 	}
 
+	sort.Slice(visible, func(i, j int) bool {
+		a, b := visible[i], visible[j]
+
+		switch sortMode {
+		case ModeExtension:
+			extA := strings.ToLower(filepath.Ext(a.Name()))
+			extB := strings.ToLower(filepath.Ext(b.Name()))
+			if extA == extB {
+				return strings.ToLower(a.Name()) < strings.ToLower(b.Name())
+			}
+			return extA < extB
+
+		case ModeSize, ModeModified:
+			infoA, errA := a.Info()
+			infoB, errB := b.Info()
+
+			// Fallback to name if we can't get file info
+			if errA != nil || errB != nil {
+				return strings.ToLower(a.Name()) < strings.ToLower(b.Name())
+			}
+
+			if sortMode == ModeSize {
+				if infoA.Size() == infoB.Size() {
+					return strings.ToLower(a.Name()) < strings.ToLower(b.Name())
+				}
+				return infoA.Size() < infoB.Size()
+			}
+
+			// ModeModified
+			if infoA.ModTime().Equal(infoB.ModTime()) {
+				return strings.ToLower(a.Name()) < strings.ToLower(b.Name())
+			}
+			return infoA.ModTime().Before(infoB.ModTime())
+
+		case ModeName:
+			fallthrough
+		default:
+			return strings.ToLower(a.Name()) < strings.ToLower(b.Name())
+		}
+	})
+
 	var hiddenCount int
 	totalNodes := len(visible)
 
@@ -256,4 +299,7 @@ func init() {
 	Cmd.Flags().BoolVarP(&copyToClipboard, "clipboard", "c", false, "Copy the output to the system clipboard")
 
 	Cmd.Flags().IntVarP(&maxFilesPerFolder, "max-entries", "m", -1, "Skip directories containing more than this number of entries (-1 for no limit)")
+
+	// --- BIND THE ENUM FLAG HERE ---
+	Cmd.Flags().VarP(&sortMode, "sort", "s", "Sort entries by [name|extension|size|modified]")
 }
